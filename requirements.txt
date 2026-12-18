@@ -1,0 +1,51 @@
+# =============================================================================
+# INSTALL PyTorch (GPU) FIRST - pip install -r requirements.txt does NOT
+# install the GPU version. PyPI only has the CPU build by default.
+#
+# Step 1 - Install PyTorch with CUDA (run ONE of these, match your CUDA version):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#
+# Step 2 - Then install everything else:
+#   pip install -r requirements.txt
+#
+# Check CUDA version: nvidia-smi (top right shows version)
+# =============================================================================
+# (torch, torchvision, torchaudio are NOT listed here so Step 1 is required)
+
+# PyTorch Lightning for training organization
+pytorch-lightning>=2.0.0
+
+# Computer Vision
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+
+# Image Processing
+scikit-image>=0.21.0
+Pillow>=10.0.0
+
+# Numerical Computing
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Kornia for differentiable computer vision
+kornia>=0.7.0
+
+# Visualization and Logging
+matplotlib>=3.7.0
+tensorboard>=2.13.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Terminal colors
+termcolor>=2.3.0
+
+# Machine Learning utilities
+scikit-learn>=1.3.0
+
+# Argument parsing (usually built-in but adding for completeness)
+argparse
+
+# Additional utilities
+imageio>=2.31.0

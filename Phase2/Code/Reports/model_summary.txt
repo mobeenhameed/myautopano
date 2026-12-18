@@ -1,0 +1,84 @@
+======================================================================
+HomographyNet Model Architecture Summary
+======================================================================
+
+Total Parameters: 34,201,624
+Trainable Parameters: 34,201,624
+Non-trainable Parameters: 0
+
+----------------------------------------------------------------------
+Layer-by-Layer Breakdown:
+----------------------------------------------------------------------
+conv1.weight                             | Shape: [64, 6, 3, 3]        | Params: 3,456
+conv1.bias                               | Shape: [64]                 | Params: 64
+bn1.weight                               | Shape: [64]                 | Params: 64
+bn1.bias                                 | Shape: [64]                 | Params: 64
+conv2.weight                             | Shape: [64, 64, 3, 3]       | Params: 36,864
+conv2.bias                               | Shape: [64]                 | Params: 64
+bn2.weight                               | Shape: [64]                 | Params: 64
+bn2.bias                                 | Shape: [64]                 | Params: 64
+conv3.weight                             | Shape: [64, 64, 3, 3]       | Params: 36,864
+conv3.bias                               | Shape: [64]                 | Params: 64
+bn3.weight                               | Shape: [64]                 | Params: 64
+bn3.bias                                 | Shape: [64]                 | Params: 64
+conv4.weight                             | Shape: [64, 64, 3, 3]       | Params: 36,864
+conv4.bias                               | Shape: [64]                 | Params: 64
+bn4.weight                               | Shape: [64]                 | Params: 64
+bn4.bias                                 | Shape: [64]                 | Params: 64
+conv5.weight                             | Shape: [128, 64, 3, 3]      | Params: 73,728
+conv5.bias                               | Shape: [128]                | Params: 128
+bn5.weight                               | Shape: [128]                | Params: 128
+bn5.bias                                 | Shape: [128]                | Params: 128
+conv6.weight                             | Shape: [128, 128, 3, 3]     | Params: 147,456
+conv6.bias                               | Shape: [128]                | Params: 128
+bn6.weight                               | Shape: [128]                | Params: 128
+bn6.bias                                 | Shape: [128]                | Params: 128
+conv7.weight                             | Shape: [128, 128, 3, 3]     | Params: 147,456
+conv7.bias                               | Shape: [128]                | Params: 128
+bn7.weight                               | Shape: [128]                | Params: 128
+bn7.bias                                 | Shape: [128]                | Params: 128
+conv8.weight                             | Shape: [128, 128, 3, 3]     | Params: 147,456
+conv8.bias                               | Shape: [128]                | Params: 128
+bn8.weight                               | Shape: [128]                | Params: 128
+bn8.bias                                 | Shape: [128]                | Params: 128
+fc1.weight                               | Shape: [1024, 32768]        | Params: 33,554,432
+fc1.bias                                 | Shape: [1024]               | Params: 1,024
+fc2.weight                               | Shape: [8, 1024]            | Params: 8,192
+fc2.bias                                 | Shape: [8]                  | Params: 8
+localization.0.weight                    | Shape: [8, 1, 7, 7]         | Params: 392
+localization.0.bias                      | Shape: [8]                  | Params: 8
+localization.3.weight                    | Shape: [10, 8, 5, 5]        | Params: 2,000
+localization.3.bias                      | Shape: [10]                 | Params: 10
+fc_loc.0.weight                          | Shape: [32, 90]             | Params: 2,880
+fc_loc.0.bias                            | Shape: [32]                 | Params: 32
+fc_loc.2.weight                          | Shape: [6, 32]              | Params: 192
+fc_loc.2.bias                            | Shape: [6]                  | Params: 6
+
+======================================================================
+Network Architecture (Forward Pass):
+======================================================================
+
+Input: Stacked patches (B, 128, 128, 6) - PA and PB concatenated depth-wise
+
+Conv Block 1: Conv2d(6, 64, 3) + BN + ReLU
+Conv Block 2: Conv2d(64, 64, 3) + BN + ReLU
+MaxPool2d(2) -> 64x64
+
+Conv Block 3: Conv2d(64, 64, 3) + BN + ReLU
+Conv Block 4: Conv2d(64, 64, 3) + BN + ReLU
+MaxPool2d(2) -> 32x32
+
+Conv Block 5: Conv2d(64, 128, 3) + BN + ReLU
+Conv Block 6: Conv2d(128, 128, 3) + BN + ReLU
+MaxPool2d(2) -> 16x16
+
+Conv Block 7: Conv2d(128, 128, 3) + BN + ReLU
+Conv Block 8: Conv2d(128, 128, 3) + BN + ReLU + Dropout(0.5)
+
+Flatten -> 128 * 16 * 16 = 32768
+FC1: Linear(32768, 1024) + ReLU + Dropout(0.5)
+FC2: Linear(1024, 8)
+
+Output: H4Pt (B, 8) - 4 corner displacements (x, y) each
+
+======================================================================

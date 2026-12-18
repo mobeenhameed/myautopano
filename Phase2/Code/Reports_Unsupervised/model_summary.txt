@@ -1,0 +1,81 @@
+======================================================================
+Unsupervised HomographyNet Model Architecture Summary
+======================================================================
+
+Total Parameters: 34,196,104
+Trainable Parameters: 34,196,104
+Non-trainable Parameters: 0
+
+----------------------------------------------------------------------
+Layer-by-Layer Breakdown:
+----------------------------------------------------------------------
+regression_net.conv1.weight                        | Shape: [64, 6, 3, 3]        | Params: 3,456
+regression_net.conv1.bias                          | Shape: [64]                 | Params: 64
+regression_net.bn1.weight                          | Shape: [64]                 | Params: 64
+regression_net.bn1.bias                            | Shape: [64]                 | Params: 64
+regression_net.conv2.weight                        | Shape: [64, 64, 3, 3]       | Params: 36,864
+regression_net.conv2.bias                          | Shape: [64]                 | Params: 64
+regression_net.bn2.weight                          | Shape: [64]                 | Params: 64
+regression_net.bn2.bias                            | Shape: [64]                 | Params: 64
+regression_net.conv3.weight                        | Shape: [64, 64, 3, 3]       | Params: 36,864
+regression_net.conv3.bias                          | Shape: [64]                 | Params: 64
+regression_net.bn3.weight                          | Shape: [64]                 | Params: 64
+regression_net.bn3.bias                            | Shape: [64]                 | Params: 64
+regression_net.conv4.weight                        | Shape: [64, 64, 3, 3]       | Params: 36,864
+regression_net.conv4.bias                          | Shape: [64]                 | Params: 64
+regression_net.bn4.weight                          | Shape: [64]                 | Params: 64
+regression_net.bn4.bias                            | Shape: [64]                 | Params: 64
+regression_net.conv5.weight                        | Shape: [128, 64, 3, 3]      | Params: 73,728
+regression_net.conv5.bias                          | Shape: [128]                | Params: 128
+regression_net.bn5.weight                          | Shape: [128]                | Params: 128
+regression_net.bn5.bias                            | Shape: [128]                | Params: 128
+regression_net.conv6.weight                        | Shape: [128, 128, 3, 3]     | Params: 147,456
+regression_net.conv6.bias                          | Shape: [128]                | Params: 128
+regression_net.bn6.weight                          | Shape: [128]                | Params: 128
+regression_net.bn6.bias                            | Shape: [128]                | Params: 128
+regression_net.conv7.weight                        | Shape: [128, 128, 3, 3]     | Params: 147,456
+regression_net.conv7.bias                          | Shape: [128]                | Params: 128
+regression_net.bn7.weight                          | Shape: [128]                | Params: 128
+regression_net.bn7.bias                            | Shape: [128]                | Params: 128
+regression_net.conv8.weight                        | Shape: [128, 128, 3, 3]     | Params: 147,456
+regression_net.conv8.bias                          | Shape: [128]                | Params: 128
+regression_net.bn8.weight                          | Shape: [128]                | Params: 128
+regression_net.bn8.bias                            | Shape: [128]                | Params: 128
+regression_net.fc1.weight                          | Shape: [1024, 32768]        | Params: 33,554,432
+regression_net.fc1.bias                            | Shape: [1024]               | Params: 1,024
+regression_net.fc2.weight                          | Shape: [8, 1024]            | Params: 8,192
+regression_net.fc2.bias                            | Shape: [8]                  | Params: 8
+
+======================================================================
+Network Architecture (Forward Pass):
+======================================================================
+
+Unsupervised Homography Estimation Network
+
+Input: Stacked patches (B, 128, 128, 6) - PA and PB concatenated depth-wise
+
+Regression Network (similar to supervised):
+  Conv Block 1: Conv2d(6, 64, 3) + BN + ReLU
+  Conv Block 2: Conv2d(64, 64, 3) + BN + ReLU
+  MaxPool2d(2) -> 64x64
+  
+  Conv Block 3: Conv2d(64, 64, 3) + BN + ReLU
+  Conv Block 4: Conv2d(64, 64, 3) + BN + ReLU
+  MaxPool2d(2) -> 32x32
+  
+  Conv Block 5: Conv2d(64, 128, 3) + BN + ReLU
+  Conv Block 6: Conv2d(128, 128, 3) + BN + ReLU
+  MaxPool2d(2) -> 16x16
+  
+  Conv Block 7: Conv2d(128, 128, 3) + BN + ReLU
+  Conv Block 8: Conv2d(128, 128, 3) + BN + ReLU + Dropout(0.5)
+  
+  Flatten -> 128 * 16 * 16 = 32768
+  FC1: Linear(32768, 1024) + ReLU + Dropout(0.5)
+  FC2: Linear(1024, 8)
+
+Output: H4Pt (B, 8) - 4 corner displacements (x, y) each
+
+Loss: Photometric loss (L1 difference between warped PA and PB)
+
+======================================================================
